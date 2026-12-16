@@ -147,6 +147,11 @@ section.block{padding-block:clamp(64px,9vw,112px);position:relative}
 .ph figcaption b{font-weight:600;font-size:.86rem}
 .ph figcaption span{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.has-img{padding:0;background:var(--ink)}
+.ph.has-img::before{display:none}
+.ph.fit img{object-fit:contain}
+.ph.has-img figcaption{position:absolute;left:12px;bottom:12px;opacity:0;transition:opacity .25s}
+.ph.has-img:hover figcaption,.ph.has-img:focus-within figcaption{opacity:1}
 .w6{grid-column:span 6}.w4{grid-column:span 4}.w3{grid-column:span 3}.w2{grid-column:span 2}
 .r169{aspect-ratio:16/9}.r43{aspect-ratio:4/3}.r11{aspect-ratio:1/1}.r45{aspect-ratio:4/5}.r13{aspect-ratio:1/2.2}.r32{aspect-ratio:3/2}
 @media (max-width:640px){.w4,.w3{grid-column:span 6}.w2{grid-column:span 3}}
@@ -302,12 +307,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="result"><span class="mono">Outcome</span>런칭쇼부터 매장, 면세 지면, 공식카페까지 DJI의 국내 접점을 한 사람이 일관된 톤으로 운영</div>
         </div>
         <div class="plate">
-          <figure class="ph w6 r169" data-slot="dji-01"><figcaption><b>런칭쇼 현장 전경</b><span>Image · 16:9 · 대표컷</span></figcaption></figure>
-          <figure class="ph w2 r13" data-slot="dji-02"><figcaption><b>런칭쇼 X배너</b><span>세로형</span></figcaption></figure>
-          <figure class="ph w4 r43" data-slot="dji-03"><figcaption><b>강남 부띠끄 로고</b><span>Logo · 적용 목업</span></figcaption></figure>
-          <figure class="ph w3 r45" data-slot="dji-04"><figcaption><b>월간 백화점 POP</b><span>Image · 4:5</span></figcaption></figure>
-          <figure class="ph w3 r45" data-slot="dji-05"><figcaption><b>매장 DID 화면</b><span>Image · 4:5</span></figcaption></figure>
-          <figure class="ph w6 r32" data-slot="dji-06"><figcaption><b>면세 잡지 지면</b><span>Spread · 3:2</span></figcaption></figure>
+          <figure class="ph has-img w3" style="aspect-ratio:1240/1754" data-slot="dji-01"><img src="images/dji-osmo360-pop.jpg" alt="DJI 오즈모 360 II 출시 POP" loading="lazy"><figcaption><b>오즈모 360 II 출시 POP</b><span>Retail · A4</span></figcaption></figure>
+          <figure class="ph has-img w3" style="aspect-ratio:1240/1754" data-slot="dji-02"><img src="images/dji-hyundai-grandopen-pop.jpg" alt="현대백화점 무역센터점 DJI 그랜드 오픈 POP" loading="lazy"><figcaption><b>무역센터점 그랜드 오픈 POP</b><span>Retail · A4</span></figcaption></figure>
+          <figure class="ph has-img w4 r43" data-slot="dji-03"><img src="images/dji-lounge-event.jpg" alt="DJI 브랜드스토어 라운지 이벤트 배너" loading="lazy"><figcaption><b>브랜드스토어 라운지 이벤트</b><span>Naver · 4:3</span></figcaption></figure>
+          <figure class="ph has-img w2" style="aspect-ratio:2/3" data-slot="dji-04"><img src="images/dji-romo2-neo3-invitation.jpg" alt="DJI ROMO 2와 NEO 3 신제품 런칭 초대장" loading="lazy" style="object-position:top"><figcaption><b>ROMO 2 &amp; NEO 3 런칭 초대장</b><span>Launch · Invitation</span></figcaption></figure>
+          <figure class="ph has-img w3 r45" data-slot="dji-05"><img src="images/dji-lotte-grandopen-sns.jpg" alt="롯데백화점 본점 DJI 그랜드 오픈 SNS" loading="lazy"><figcaption><b>롯데 본점 그랜드 오픈</b><span>SNS · 4:5</span></figcaption></figure>
+          <figure class="ph has-img w3 r45 fit" data-slot="dji-06"><img src="images/dji-op3-promotion.png" alt="오즈모 포켓 3 사은품 증정 프로모션" loading="lazy"><figcaption><b>오즈모 포켓 3 프로모션</b><span>Naver · Promotion</span></figcaption></figure>
         </div>
       </article>
 
@@ -380,11 +385,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="result"><span class="mono">Outcome</span>두 글로벌 브랜드가 국내 매장과 온라인 채널에 처음 자리 잡는 과정을 함께 설계</div>
         </div>
         <div class="plate">
+          <figure class="ph has-img w6" style="aspect-ratio:1920/400" data-slot="launch-00"><img src="images/garmin-grandopen-pc.jpg" alt="가민 하이마트 메가스토어 신제주점 그랜드 오픈 배너" loading="lazy"><figcaption><b>가민 신제주점 그랜드 오픈</b><span>Mall · 1920×400</span></figcaption></figure>
           <figure class="ph w3 r45" data-slot="launch-01"><figcaption><b>핫셀블라드 매장</b><span>Photo · 4:5</span></figcaption></figure>
-          <figure class="ph w3 r45" data-slot="launch-02"><figcaption><b>가민 백화점 입점</b><span>Photo · 4:5</span></figcaption></figure>
-          <figure class="ph w2 r11" data-slot="launch-03"><figcaption><b>핫셀 인스타</b><span>1:1</span></figcaption></figure>
-          <figure class="ph w2 r11" data-slot="launch-04"><figcaption><b>가민 인스타</b><span>1:1</span></figcaption></figure>
-          <figure class="ph w2 r11" data-slot="launch-05"><figcaption><b>네이버 스토어</b><span>Web</span></figcaption></figure>
+          <figure class="ph has-img w3 r45" data-slot="launch-02"><img src="images/garmin-fenix8-sns.jpg" alt="가민 피닉스 8 AMOLED 사파이어 SNS" loading="lazy"><figcaption><b>피닉스 8 SNS</b><span>SNS · 4:5</span></figcaption></figure>
+          <figure class="ph has-img w6" style="aspect-ratio:1920/500" data-slot="launch-03"><img src="images/garmin-running-banner.jpg" alt="가민 러닝 카테고리 배너" loading="lazy"><figcaption><b>러닝 카테고리 배너</b><span>Naver Store · PC</span></figcaption></figure>
+          <figure class="ph has-img w6" style="aspect-ratio:1920/500" data-slot="launch-04"><img src="images/garmin-golf-banner.jpg" alt="가민 골프 카테고리 배너" loading="lazy"><figcaption><b>골프 카테고리 배너</b><span>Naver Store · PC</span></figcaption></figure>
         </div>
       </article>
     </div>
