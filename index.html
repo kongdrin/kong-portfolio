@@ -50,7 +50,8 @@ p{margin:0}
   -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wheel ol{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .item{position:absolute;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2vw,28px);
-  transform:translateY(calc(var(--off) * var(--row) * 1.08));transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;will-change:transform}
+  transform:translateY(calc(var(--off) * var(--row) * 1.08));opacity:var(--fade,1);filter:blur(var(--blur,0px));
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease;will-change:transform,opacity}
 .item a{display:flex;align-items:center;gap:clamp(14px,2vw,28px);color:var(--dim);transition:color .45s}
 .item .word{font-size:clamp(2.6rem,7.4vw,7.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;transition:font-weight .5s}
 .item .meta{display:grid;gap:4px;justify-items:end;min-width:5.5em;font-size:.76rem;color:var(--dim);transition:color .45s}
@@ -63,7 +64,30 @@ p{margin:0}
 .item.is-active .sub{opacity:1;transform:none}
 .item.is-active .go{opacity:1;transform:none}
 .item:not(.is-active) .word{font-weight:700}
-.item[hidden-far]{opacity:0}
+.item[hidden-far]{pointer-events:none}
+
+/* pointer: a dot and a ring that turn into a scrolling wheel while the list moves */
+html.has-cursor,html.has-cursor *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:none}
+html.has-cursor .cur{display:block}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;border-radius:50%;transform:translate3d(-100px,-100px,0)}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;transition:opacity .2s}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.cur-wheel{width:14px;height:22px;border:1.5px solid var(--bg);border-radius:8px;position:relative;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s}
+.cur-wheel::after{content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;margin-left:-1px;border-radius:2px;background:var(--bg)}
+.cur-arrow{position:absolute;left:50%;width:0;height:0;margin-left:-4px;border:4px solid transparent;opacity:0;transition:opacity .2s}
+.cur-arrow.up{top:9px;border-bottom-color:var(--bg);border-top:0}
+.cur-arrow.down{bottom:9px;border-top-color:var(--bg);border-bottom:0}
+.cur.is-link .cur-ring{width:52px;height:52px;margin:-26px 0 0 -26px;border-color:#fff}
+.cur.is-scrolling .cur-ring{width:76px;height:76px;margin:-38px 0 0 -38px;background:#fff;border-color:#fff}
+.cur.is-scrolling .cur-dot{opacity:0}
+.cur.is-scrolling .cur-wheel{opacity:1;transform:none}
+.cur.is-scrolling.dir-down .cur-wheel::after{animation:wheelDown .5s ease-in-out infinite}
+.cur.is-scrolling.dir-up .cur-wheel::after{animation:wheelUp .5s ease-in-out infinite}
+.cur.is-scrolling.dir-down .cur-arrow.down,.cur.is-scrolling.dir-up .cur-arrow.up{opacity:1}
+@keyframes wheelDown{0%{transform:translateY(0);opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes wheelUp{0%{transform:translateY(8px);opacity:1}100%{transform:translateY(0);opacity:0}}
 
 /* phones: keep one screen, intro compact on top, wheel below */
 @media (max-width:760px){
@@ -82,6 +106,7 @@ p{margin:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
+<div class="cur" aria-hidden="true"><div class="cur-ring"><span class="cur-wheel"></span><span class="cur-arrow up"></span><span class="cur-arrow down"></span></div><div class="cur-dot"></div></div>
 <div class="home">
   <header class="bar">
     <a class="logo" href="index.html">KONG HEESUNG</a>
@@ -127,13 +152,18 @@ p{margin:0}
     items.forEach((el, i) => {
       let off = i - cur;
       if (off > n / 2) off -= n; if (off < -n / 2) off += n;   // loop around
+      const prev = +el.style.getPropertyValue('--off') || 0;
+      el.style.transition = Math.abs(off - prev) > 2 ? 'none' : '';   // wrap-around jumps snap unseen
       el.style.setProperty('--off', off);
       el.classList.toggle('is-active', off === 0);
-      el.toggleAttribute('hidden-far', Math.abs(off) > 2);
+      const a = Math.abs(off);
+      el.style.setProperty('--fade', [1, .5, .16][a] ?? 0);   // fade out toward the top and bottom
+      el.style.setProperty('--blur', (a > 2 ? 4 : [0, 0, 1.5][a]) + 'px');
+      el.toggleAttribute('hidden-far', a > 2);
       el.querySelector('a').tabIndex = off === 0 ? 0 : -1;
     });
   }
-  function go(d){ cur = (cur + d + n) % n; render(); }
+  function go(d){ cur = (cur + d + n) % n; render(); pulse(d); }
   function set(i){ if (i !== cur){ cur = i; render(); } }
 
   // wheel: one step per gesture
@@ -159,6 +189,29 @@ p{margin:0}
   // a click on a grey word brings it to the centre; a click on the lit one opens it
   items.forEach((el, i) => el.querySelector('a').addEventListener('click', e => { if (i !== cur){ e.preventDefault(); set(i); } }));
   if (!matchMedia('(hover: hover)').matches) document.getElementById('hint').textContent = '위아래로 밀어 넘겨 보세요';
+  // pointer
+  const curEl = document.querySelector('.cur');
+  const ring = curEl.querySelector('.cur-ring'), dot = curEl.querySelector('.cur-dot');
+  const fine = matchMedia('(pointer: fine)').matches;
+  let mx = -100, my = -100, rx = -100, ry = -100, idle = 0;
+  if (fine) document.documentElement.classList.add('has-cursor');
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    const el = document.elementFromPoint(mx, my);
+    curEl.classList.toggle('is-link', !!(el && el.closest('a')));
+  }, {passive:true});
+  function pulse(d){
+    if (!fine) return;
+    curEl.classList.add('is-scrolling');
+    curEl.classList.toggle('dir-down', d > 0); curEl.classList.toggle('dir-up', d < 0);
+    clearTimeout(idle); idle = setTimeout(() => curEl.classList.remove('is-scrolling'), 650);
+  }
+  (function loop(){
+    rx += (mx - rx) * .22; ry += (my - ry) * .22;
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(loop);
+  })();
   render();
 })();
 </script>
